@@ -1,5 +1,3 @@
-# openfoodfacts.py
-
 import requests
 
 def fetch_product_from_api(barcode):

@@ -12,17 +12,13 @@ from openfoodfacts import fetch_product_from_api
 
 app = Flask(__name__)
 
-# -------------------------
-# GET all inventory
-# -------------------------
+
 @app.route("/inventory", methods=["GET"])
 def get_inventory():
     return jsonify(get_all_products()), 200
 
 
-# -------------------------
-# GET single product
-# -------------------------
+
 @app.route("/inventory/<int:product_id>", methods=["GET"])
 def get_single_product(product_id):
     product = get_product(product_id)
@@ -33,9 +29,7 @@ def get_single_product(product_id):
     return jsonify({"error": "Product not found"}), 404
 
 
-# -------------------------
-# POST new product
-# -------------------------
+
 @app.route("/inventory", methods=["POST"])
 def create_product():
     data = request.get_json()
@@ -76,9 +70,7 @@ def create_product():
     return jsonify(new_product), 201
 
 
-# -------------------------
-# PATCH update product
-# -------------------------
+
 @app.route("/inventory/<int:product_id>", methods=["PATCH"])
 def update_product_route(product_id):
     data = request.get_json()
@@ -91,9 +83,7 @@ def update_product_route(product_id):
     return jsonify({"error": "Product not found"}), 404
 
 
-# -------------------------
-# DELETE product
-# -------------------------
+
 @app.route("/inventory/<int:product_id>", methods=["DELETE"])
 def delete_product_route(product_id):
     deleted = delete_product(product_id)
@@ -104,9 +94,7 @@ def delete_product_route(product_id):
     return jsonify({"error": "Product not found"}), 404
 
 
-# -------------------------
-# External API lookup
-# -------------------------
+
 @app.route("/lookup/<barcode>", methods=["GET"])
 def lookup_barcode(barcode):
     data = fetch_product_from_api(barcode)
@@ -117,8 +105,6 @@ def lookup_barcode(barcode):
     return jsonify({"error": "Product not found in OpenFoodFacts"}), 404
 
 
-# -------------------------
-# Run app
-# -------------------------
+
 if __name__ == "__main__":
     app.run(debug=True)
